@@ -5,7 +5,10 @@ fn main() {
     println!("cargo:rerun-if-changed=libarchive/");
 
     // Build libarchive using CMake
-    build_libarchive();
+    match env::var_os("CARGO_LIBARCHIVE2_SYS_USE_SYSTEM_LIBARCHIVE") {
+        Some(_) => println!("cargo::rustc-link-lib=archive"),
+        None => build_libarchive(),
+    }
 
     // Generate Rust bindings
     generate_bindings();
